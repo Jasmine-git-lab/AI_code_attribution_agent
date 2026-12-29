@@ -1,0 +1,270 @@
+{
+  "model_version": "1.0.0",
+  "model_type": "RandomForestClassifier (SimpleImputer + RF Pipeline)",
+  "trained_at_utc": "2026-12-29T22:08:27.098887+00:00",
+  "dataset_source": "AggressiveBag/VKR_Dataset (local raw cache)",
+  "dataset_audit": {
+    "source_name": "AggressiveBag/VKR_Dataset (local raw cache)",
+    "raw_rows": 80958,
+    "dropped_missing_or_empty": 0,
+    "dropped_invalid_labels": 0,
+    "dropped_too_large": 25,
+    "dropped_too_short": 16,
+    "dropped_conflicting_duplicates": 125,
+    "dropped_exact_duplicates": 9801,
+    "final_rows": 70991,
+    "human_count": 39674,
+    "ai_count": 31317,
+    "has_question_id": true,
+    "unique_question_ids": 8765,
+    "warnings": [
+      "Dropped 25 outlier sample(s) exceeding 30000 characters.",
+      "Dropped 16 very short sample(s) under 20 characters.",
+      "Removed 125 row(s) across 26 code hash(es) with conflicting labels (0 and 1)."
+    ],
+    "skipped_unparseable_during_feature_extraction": 434,
+    "subsampled_max_groups": 0,
+    "used_feature_rows": 70557
+  },
+  "total_training_feature_rows": 70557,
+  "human_samples": 39346,
+  "ai_samples": 31211,
+  "train_samples": 56368,
+  "test_samples": 14189,
+  "train_question_ids": 7012,
+  "test_question_ids": 1753,
+  "split_strategy": "GroupShuffleSplit (by question_id)",
+  "leakage_checks": {
+    "question_id_disjoint": true,
+    "code_hash_disjoint": true
+  },
+  "hyperparameters": {
+    "n_estimators": 300,
+    "max_depth": 24,
+    "min_samples_leaf": 2,
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "num_features": 78,
+  "feature_columns": [
+    "total_lines",
+    "code_lines",
+    "blank_lines",
+    "num_functions",
+    "num_async_functions",
+    "num_methods",
+    "num_classes",
+    "avg_function_length",
+    "max_function_length",
+    "min_function_length",
+    "std_function_length",
+    "num_loops",
+    "num_conditionals",
+    "max_nesting_depth",
+    "avg_nesting_depth",
+    "num_imports",
+    "num_imported_names",
+    "num_return_statements",
+    "num_try_except",
+    "num_comprehensions",
+    "num_lambdas",
+    "num_assertions",
+    "num_raises",
+    "num_with_blocks",
+    "num_annotated_assigns",
+    "num_type_annotated_functions",
+    "type_annotation_ratio",
+    "has_module_docstring",
+    "docstring_count",
+    "docstring_lines",
+    "docstring_frequency",
+    "avg_docstring_length_words",
+    "avg_docstring_length_chars",
+    "structured_docstring_count",
+    "structured_docstring_ratio",
+    "documentation_consistency",
+    "comment_line_count",
+    "inline_comment_count",
+    "total_comment_count",
+    "comment_to_code_ratio",
+    "avg_comment_length_words",
+    "explanatory_comment_ratio",
+    "todo_fixme_count",
+    "avg_variable_name_length",
+    "avg_identifier_length",
+    "short_var_ratio",
+    "function_naming_consistency",
+    "class_naming_consistency",
+    "formatting_consistency",
+    "indent_consistency",
+    "dominant_indent_step",
+    "trailing_whitespace_ratio",
+    "max_line_length",
+    "avg_line_length",
+    "lines_over_79_ratio",
+    "lines_over_100_ratio",
+    "quote_style_consistency",
+    "blank_line_ratio",
+    "cyclomatic_complexity_total",
+    "avg_cyclomatic_complexity",
+    "max_cyclomatic_complexity",
+    "maintainability_index",
+    "code_repetition_ratio",
+    "duplicate_line_count",
+    "structural_similarity_avg",
+    "structural_similarity_max",
+    "total_tokens",
+    "unique_tokens",
+    "token_diversity",
+    "token_entropy",
+    "token_kind_entropy",
+    "identifier_count",
+    "unique_identifier_count",
+    "identifier_diversity",
+    "keyword_ratio",
+    "operator_ratio",
+    "literal_ratio",
+    "function_length_cv"
+  ],
+  "metrics": {
+    "accuracy": 0.9419,
+    "precision_ai": 0.9477,
+    "recall_ai": 0.9191,
+    "f1_ai": 0.9331,
+    "precision_macro": 0.9426,
+    "recall_macro": 0.9395,
+    "f1_macro": 0.9409,
+    "roc_auc": 0.9831,
+    "confusion_matrix": [
+      [
+        7607,
+        318
+      ],
+      [
+        507,
+        5757
+      ]
+    ],
+    "classification_report": {
+      "Human (0)": {
+        "precision": 0.9375154054720236,
+        "recall": 0.9598738170347003,
+        "f1-score": 0.9485628779849118,
+        "support": 7925.0
+      },
+      "AI (1)": {
+        "precision": 0.9476543209876543,
+        "recall": 0.9190613026819924,
+        "f1-score": 0.9331388281060053,
+        "support": 6264.0
+      },
+      "accuracy": 0.9418563676087109,
+      "macro avg": {
+        "precision": 0.942584863229839,
+        "recall": 0.9394675598583464,
+        "f1-score": 0.9408508530454586,
+        "support": 14189.0
+      },
+      "weighted avg": {
+        "precision": 0.9419914197640746,
+        "recall": 0.9418563676087109,
+        "f1-score": 0.9417536420668436,
+        "support": 14189.0
+      }
+    }
+  },
+  "cross_validation": {
+    "performed": true,
+    "strategy": "GroupKFold (by question_id, 5 folds on train split)",
+    "folds": 5,
+    "f1_mean": 0.9311,
+    "f1_std": 0.0036,
+    "accuracy_mean": 0.9401,
+    "accuracy_std": 0.0029,
+    "precision_mean": 0.9482,
+    "recall_mean": 0.9146
+  },
+  "top_features": [
+    {
+      "feature": "num_imported_names",
+      "importance": 0.14059
+    },
+    {
+      "feature": "num_imports",
+      "importance": 0.13443
+    },
+    {
+      "feature": "avg_variable_name_length",
+      "importance": 0.09788
+    },
+    {
+      "feature": "avg_identifier_length",
+      "importance": 0.08358
+    },
+    {
+      "feature": "blank_line_ratio",
+      "importance": 0.07086
+    },
+    {
+      "feature": "blank_lines",
+      "importance": 0.0631
+    },
+    {
+      "feature": "total_lines",
+      "importance": 0.02858
+    },
+    {
+      "feature": "avg_line_length",
+      "importance": 0.01866
+    },
+    {
+      "feature": "code_lines",
+      "importance": 0.01721
+    },
+    {
+      "feature": "dominant_indent_step",
+      "importance": 0.01664
+    },
+    {
+      "feature": "unique_identifier_count",
+      "importance": 0.01658
+    },
+    {
+      "feature": "maintainability_index",
+      "importance": 0.0158
+    },
+    {
+      "feature": "indent_consistency",
+      "importance": 0.01436
+    },
+    {
+      "feature": "unique_tokens",
+      "importance": 0.01366
+    },
+    {
+      "feature": "short_var_ratio",
+      "importance": 0.01345
+    },
+    {
+      "feature": "token_entropy",
+      "importance": 0.01264
+    },
+    {
+      "feature": "total_tokens",
+      "importance": 0.01207
+    },
+    {
+      "feature": "identifier_count",
+      "importance": 0.01082
+    },
+    {
+      "feature": "formatting_consistency",
+      "importance": 0.01072
+    },
+    {
+      "feature": "identifier_diversity",
+      "importance": 0.0107
+    }
+  ],
+  "domain_limitation": "This model was trained on individual Python code snippets (competitive programming / Q&A solutions from AggressiveBag/VKR_Dataset), whereas this application analyses complete, multi-file software projects. Differences in code style, project conventions, docstrings, imports, and formatters (Black/Ruff) can cause significant domain shift. Treat model probabilities as statistical estimates, NOT guaranteed authorship percentages."
+}

@@ -1,0 +1,38 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment secrets
+.env
+.env.*
+
+# Dataset files
+dataset/raw/
+dataset/processed/
+*.parquet
+*.csv
+
+# Trained models
+models/*.joblib
+models/*.pkl
+
+# Logs
+*.log
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Generated reports
+reports/*
+!reports/.gitkeep
