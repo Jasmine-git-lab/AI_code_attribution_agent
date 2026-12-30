@@ -1,9 +1,10 @@
-"""Unit tests for the AI Code Attribution Agent core analyzer modules."""
+"""Unit tests AI Code Attribution Agent core analyzer modules."""
 
 from __future__ import annotations
 
 import json
 import tempfile
+
 import unittest
 from pathlib import Path
 
@@ -27,6 +28,7 @@ from analyzer.report_generator import (
 class TestFileScanner(unittest.TestCase):
     def test_scan_ignores_venv_and_pycache(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
+
             root = Path(tmp)
             (root / "app.py").write_text("x = 1\n", encoding="utf-8")
             (root / "sub").mkdir()
@@ -72,7 +74,7 @@ class Calculator:
     """Simple calculator class."""
 
     def add(self, a: int, b: int) -> int:
-        """Add two numbers."""
+        """two numbers add."""
         return a + b  # inline comment
 
 
@@ -85,6 +87,7 @@ def compute_mean(values):
 '''
         with tempfile.TemporaryDirectory() as tmp:
             fp = Path(tmp) / "sample.py"
+
             fp.write_text(sample, encoding="utf-8")
             parsed = parse_python_file(fp)
 
@@ -102,7 +105,7 @@ def compute_mean(values):
             self.assertGreaterEqual(parsed.docstring_lines, 3)
 
     def test_invalid_python_syntax_handled_gracefully(self) -> None:
-        broken = """# comment survives syntax error
+        broken = """# comment ka syntax error
 def oops(a, b)
     return a + b
 """

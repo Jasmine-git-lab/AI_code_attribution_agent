@@ -1,10 +1,3 @@
-"""Reproducible CLI script to train and evaluate the RandomForest attribution model.
-
-Usage:
-    python train_model.py                               # Train on full VKR_Dataset
-    python train_model.py --max-groups 2000             # Train on 2,000 question_id groups
-    python train_model.py --csv path/to/custom.csv      # Train on a local labelled CSV
-"""
 
 from __future__ import annotations
 
@@ -37,23 +30,28 @@ def _sample_by_question_id(df: pd.DataFrame, max_groups: int, seed: int = 42) ->
     if max_groups <= 0 or "question_id" not in df.columns:
         return df
     unique_qids = df["question_id"].astype(str).unique()
+
     if len(unique_qids) <= max_groups:
         return df
     rng = pd.Series(unique_qids).sample(n=max_groups, random_state=seed)
+
     chosen = set(rng.tolist())
     return df[df["question_id"].astype(str).isin(chosen)].reset_index(drop=True)
 
 
 def main() -> None:
+
     parser = argparse.ArgumentParser(description="Train RandomForest AI Code Attribution model.")
     parser.add_argument("--csv", type=str, default=None, help="Path to local labelled CSV dataset.")
     parser.add_argument("--force-download", action="store_true", help="Re-download VKR_Dataset from HF Hub.")
+
     parser.add_argument(
         "--max-groups",
         type=int,
         default=0,
         help="Optional cap on unique question_id groups (0 = use all groups).",
     )
+
     parser.add_argument(
         "--workers",
         type=int,
@@ -63,24 +61,30 @@ def main() -> None:
     parser.add_argument("--n-estimators", type=int, default=300, help="Number of trees in RandomForest.")
     parser.add_argument("--max-depth", type=int, default=24, help="Maximum tree depth.")
     parser.add_argument("--cv-folds", type=int, default=5, help="GroupKFold/StratifiedKFold splits.")
+
     parser.add_argument("--test-size", type=float, default=0.2, help="Held-out test group ratio.")
     parser.add_argument("--model-out", type=str, default=str(DEFAULT_MODEL_PATH))
+
     parser.add_argument("--metadata-out", type=str, default=str(DEFAULT_METADATA_PATH))
     parser.add_argument("--features-cache", type=str, default=str(DEFAULT_FEATURES_PARQUET))
     parser.add_argument("--skip-cache", action="store_true", help="Re-extract features even if cache exists.")
+
     args = parser.parse_args()
 
     t_start = time.time()
     if args.csv:
         print(f"[1/4] Loading local CSV dataset: {args.csv}")
         clean_df, load_report = load_csv_dataset(args.csv)
+
         features_cache_path = None
     else:
         print("[1/4] Loading AggressiveBag/VKR_Dataset...")
         clean_df, load_report = load_vkr_dataset(force_download=args.force_download)
         if args.max_groups > 0:
             clean_df = _sample_by_question_id(clean_df, args.max_groups)
+
             print(f"      Subsampled to {args.max_groups} complete question_id groups ({len(clean_df)} rows).")
+
         out_pq, out_sum = save_processed_dataset(
             clean_df,
             load_report,
@@ -123,6 +127,7 @@ def main() -> None:
         t_feat = time.time()
 
         def _prog(done: int, total: int) -> None:
+
             elapsed = time.time() - t_feat
             rate = done / elapsed if elapsed > 0 else 0
             print(f"      Progress: {done}/{total} ({rate:.1f} rows/s)")
@@ -147,6 +152,7 @@ def main() -> None:
     audit["used_feature_rows"] = int(len(features_df))
 
     # Step 3: Train & evaluate RandomForest with question_id GroupShuffleSplit + GroupKFold
+    
     print("[3/4] Training & evaluating RandomForestClassifier...")
     model = train_random_forest_model(
         features_df=features_df,

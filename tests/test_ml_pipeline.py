@@ -39,7 +39,7 @@ from analyzer.report_generator import (
 def _make_synthetic_test_dataframe() -> pd.DataFrame:
     """Create a tiny in-memory fixture strictly for unit testing ML code paths.
 
-    NOTE: This is ONLY a software unit-test fixture verifying pipeline plumbing,
+    NOTE: This is ONLY a software  jo verify krega pipeline plumbing,
     splitting, saving/loading, and fallback logic — NEVER used to train the
     shipped production model (which uses real AggressiveBag/VKR_Dataset rows).
     """
@@ -79,10 +79,11 @@ class TestDatasetLoader(unittest.TestCase):
         df = pd.DataFrame(
             [
                 {"id": "1", "question_id": "q1", "code": "def foo(a, b):\n    return a + b\n", "label": 0},
-                # Exact duplicate of row 1 -> should be deduplicated
+        
                 {"id": "2", "question_id": "q2", "code": "def foo(a, b):\n    return a + b\n", "label": 0},
-                # Conflicting label duplicate -> BOTH copies dropped
+                
                 {"id": "3", "question_id": "q3", "code": "def clash(x):\n    return x * 2 + 1\n", "label": 0},
+                
                 {"id": "4", "question_id": "q3", "code": "def clash(x):\n    return x * 2 + 1\n", "label": 1},
                 # Valid AI sample
                 {"id": "5", "question_id": "q4", "code": "def bar(value: int) -> int:\n    return value + 10\n", "label": 1},
